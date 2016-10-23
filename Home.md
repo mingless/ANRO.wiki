@@ -18,10 +18,10 @@ Pakiet, bedąc w catkinowym workspace, należy wrzucić do folderu `src`, nadać
 po czym uruchomić komendę 
 >catkin_make
 
-Zalecane użycie 
+Dalej należy użyć
 >source devel/setup.bash
 
-Po uruchomieniu `roscore` pakiet można uruchomić albo za pomocą launch
+I w końcu po uruchomieniu `roscore` pakiet ten można uruchomić albo za pomocą launch
 >roslaunch turtle_teleop turtle_vim_demo.launch
 
 albo za pomocą dwóch oddzielnych komend `rosrun`, w różnych konsolach:
