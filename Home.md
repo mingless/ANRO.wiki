@@ -33,10 +33,10 @@ albo za pomocą dwóch oddzielnych komend `rosrun`, w różnych konsolach:
 #### Pliki źródłowe
 ##### scripts/turtle_teleop.py
 
-Jest to jedyny znaczący plik źródłowy tego pakietu. Zawiera on dwie funkcje. Pierwszą z nich jest `get_cmd()`, która w prosty sposób, przy użyciu funkcji raw_input() pobiera znak (h,j,k lub l) z klawiatury i odpowiednio przerabia go na parametry prędkości liniowej i obrotowej zawarte w zmiennej obiektu 'Twist', która to została pobrana z pakietu wiadomości `geometry_msgs.msg`. Drugą funkcją jest `teleop()`, która to zajmuje się publikowaniem wiadomości, odbieranych później przez symulator żółwia, za pomocą biblioteki `rospy`.
+Jest to jedyny znaczący plik źródłowy tego pakietu. Zawiera on dwie funkcje. Pierwszą z nich jest `get_cmd()`, która w prosty sposób, przy użyciu funkcji raw_input() pobiera znak (h,j,k lub l) z klawiatury i odpowiednio przerabia go na parametry prędkości liniowej i obrotowej zawarte w zmiennej obiektu 'Twist' (pobranej z pakietu wiadomości `geometry_msgs.msg`). Drugą funkcją jest `teleop()`, która to zajmuje się publikowaniem wiadomości za pomocą biblioteki `rospy`. Odbierane one są później przez symulator żółwia.
 
 #### Komunikacja
 
 ![](http://i.imgur.com/9KN6OlJ.png)
 
-Najprostsza możliwa: symulator `turtlesim_node` nasłuchuje wiadomości typu cmd_vel, służące do kontroli żółwiem, a nasz program turtle_teleop publikuje je - powodując reakcję w symulatorze.
+Najprostsza możliwa: symulator `turtlesim_node` nasłuchuje wiadomości typu cmd_vel, służące do ustawiania odpowiednich prędkości żółwia. Nasz program turtle_teleop publikuje je - powodując reakcję w symulatorze.
