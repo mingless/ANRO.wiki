@@ -38,3 +38,15 @@ Uruchamia robotic_state_publisher, pobierając parametry z pliku static.urdf i p
 ##### launch/movabledisplay.launch
 
 Uruchamia robotic_state_publisher oraz joint_state_publisher, biorąc parametry z pliku `movable.urdf`. Uruchamia `rviz`, przedstawiając model robota, a także okno gui służące do zmiany położeń złącz.
+
+
+#### Komunikacja
+Model statyczny:
+![](http://i.imgur.com/rcMmH8n.png)
+
+W modelu statycznym robot_state_publisher podaje dane do rviza.
+
+Model ruchomy:
+![](http://i.imgur.com/tEzvH7l.png)
+
+W modelu ruchomym dodatkowo joint_state_publisher uaktualnia dane robot_state_publishera, który podaje je do rviza.
