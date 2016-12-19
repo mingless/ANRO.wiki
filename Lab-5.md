@@ -4,10 +4,6 @@ Dokładnie ten sam pakiet co na poprzednim laboratorium - oba zostały zrealizow
 
 #### Uruchomienie
 
->roslaunch anrobot_description trajectorydisplay.launch
-
-lub 
-
 >roslaunch anrobot_description invpointtrajectorydisplay.launch
 
 Aby zmienić z interpolacji liniowej na nieliniową należy zmienić parametr `use_lin:=false`, albo
@@ -51,12 +47,6 @@ Zawiera serwis używany przy zadawaniu celu węzłowi inv_gen_trajectory.
 
 
 #### Komunikacja
-
-![](http://i.imgur.com/n4svtuj.gif)
-
-Pierwsza część programu, z interpolacją ruchu dla złącz. Pozycja początkowa zadawana do jsp w pliku launch. Sterowanie odbywa się za pomocą gui jsp (polecany przycisk randomize dla zobaczenia liniowości/nieliniowości ruchu).
-
-
 ![](http://i.imgur.com/hFQ31vK.png)
 
-Druga część z interpolacją ruchu punktu w przestrzeni. Sterowanie przy pomocy serwisu /set_end_target z węzłu inv_kinematics, inicjalizacja przy pierwszej poprawnej wiadomości wysłanej na niego.
+Interpolacją ruchu punktu w przestrzeni i wyświetlenie go za pomocą modelu robota. Sterowanie przy pomocy serwisu /set_end_target z węzłu inv_kinematics, inicjalizacja przy pierwszej poprawnej wiadomości wysłanej na niego.
