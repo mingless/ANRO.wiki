@@ -6,6 +6,10 @@ Zmodyfikowano ponownie pakiet z poprzedniego laboratorium. Dodano kilka plików 
 
 >roslaunch anrobot_description trajectorydisplay.launch
 
+lub 
+
+>roslaunch anrobot_description invpointtrajectorydisplay.launch
+
 Aby zmienić z interpolacji liniowej na nieliniową należy zmienić parametr `use_lin:=false`, albo
 w trakcie działania programu zmienić parametr /use_lin komendą 
 >rosparam set /use_lin ${value} 
