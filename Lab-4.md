@@ -23,27 +23,28 @@ Węzeł ten hostuje dwa serwisy:
 
 Zawiera odpowiednio deklarację i implementację dwóch klas:
 
-* Trajectory - zajmuje się obliczaniem kolejnych kroków w interpolacji trajektorii złącz. Nasłuchuje na topicu /joint_states
-* InvTrajectory - to samo, ale dla konkretnego punktu w przestrzeni - w tym dla końcowego efektora. 
+* Trajectory - zajmuje się obliczaniem kolejnych kroków w interpolacji trajektorii złącz. Nasłuchuje na topicu /joint_states.
+* InvTrajectory - to samo, ale dla konkretnego punktu w przestrzeni - w tym dla końcowego efektora. Zadane punkty pobiera z topicu /target_end.
 
-Obie z tych klas licza kolejne pozycje z częstotliwością 20Hz. Inicjalizacja parametrów dla klasy Trajektory następuje w pliku launch (jako parametry dla 
+Obie z tych klas liczą kolejne pozycje z częstotliwością 20Hz. Publikują one obie końcowe stany złącz na temacie /trajectory_joint_states, a InvTrajectory dodatkowo publikuje pozycję punktu końcowego na temacie /end_trajectory.
 
-##### src/inv_gen_trajectory.cpp
+##### src/gen_trajectory.cpp
+Inicjalizuje węzeł trajektorii zwykłej.
 
-Tworzy obiekt
+##### src/gen_trajectory.cpp
+Inicjalizuje węzeł trajektorii odwrotnej.
 
-##### src/set_param.cpp
-
-Węzeł nasłuchujący na /joint_states, wywołujący wyżej wymienione usługi, po czym publikuje marker pokazujący pozycję końcową.
-
-##### launch/fwd_kinematicsdisplay.launch
-
-Uruchamia robotic_state_publisher, pobierając parametry z pliku static.urdf i pokazuje model tego manipulatora w `rviz` oraz uruchamia potrzebne usługi.
-
+##### srv/SetTarget.srv
+Zawiera serwis używany przy zadawaniu celu węzłowi inv_gen_trajectory.
 
 
 #### Komunikacja
 
-![](http://i.imgur.com/xjBva6v.png)
+![](http://i.imgur.com/n4svtuj.gif)
 
-Graf ten nie pokazuje usług.
+Pierwsza część programu, z interpolacją ruchu dla złącz. Pozycja początkowa zadawana do jsp w pliku launch. Sterowanie odbywa się za pomocą gui jsp (polecany przycisk randomize dla zobaczenia liniowości/nieliniowości ruchu).
+
+
+![](http://i.imgur.com/hFQ31vK.png)
+
+Druga część z interpolacją ruchu punktu w przestrzeni. Sterowanie przy pomocy serwisu /set_end_target z węzłu inv_kinematics, inicjalizacja przy pierwszej poprawnej wiadomości wysłanej na niego.
