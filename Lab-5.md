@@ -1,8 +1,12 @@
 ## anrobot_description
 
-Zmodyfikowano ponownie pakiet z poprzedniego laboratorium. Dodano kilka plików źródłowych, które razem zajmują się wyznaczaniem trajektorii liniowej lub trapezowej dla punktu w przestrzeni lub dla stanów złącz.
+Dokładnie ten sam pakiet co na poprzednim laboratorium - oba zostały zrealizowane jednocześnie.
 
 #### Uruchomienie
+
+>roslaunch anrobot_description trajectorydisplay.launch
+
+lub 
 
 >roslaunch anrobot_description invpointtrajectorydisplay.launch
 
@@ -23,10 +27,10 @@ Węzeł ten hostuje dwa serwisy:
 
 Zawiera odpowiednio deklarację i implementację dwóch klas:
 
-* Trajectory - zajmuje się obliczaniem kolejnych kroków w interpolacji trajektorii złącz. Nasłuchuje na topicu /joint_states
-* InvTrajectory - to samo, ale dla konkretnego punktu w przestrzeni - w tym dla końcowego efektora. 
+* Trajectory - zajmuje się obliczaniem kolejnych kroków w interpolacji trajektorii złącz. Nasłuchuje na topicu /joint_states.
+* InvTrajectory - to samo, ale dla konkretnego punktu w przestrzeni - w tym dla końcowego efektora. Zadane punkty pobiera z topicu /target_end.
 
-Obie z tych klas licza kolejne pozycje z częstotliwością 20Hz.
+Obie z tych klas liczą kolejne pozycje z częstotliwością 20Hz. Publikują one obie końcowe stany złącz na temacie /trajectory_joint_states, a InvTrajectory dodatkowo publikuje pozycję punktu końcowego na temacie /end_trajectory.
 
 Inicjalizacja klasy InvTrajectory następuje poprzez wywołanie usługi:
 >rosservice call /set_end_target "point:
@@ -36,13 +40,23 @@ Inicjalizacja klasy InvTrajectory następuje poprzez wywołanie usługi:
 
 jeżeli podane zostanie niepoprawne położenie usługa zwróci informację o niepowodzeniu i będzie dalej oczekiwać na poprawne dane.
 
-##### src/inv_gen_trajectory.cpp
+##### src/gen_trajectory.cpp
+Inicjalizuje węzeł trajektorii zwykłej.
 
-Tworzy obiekt InvTrajectory.
+##### src/gen_trajectory.cpp
+Inicjalizuje węzeł trajektorii odwrotnej.
+
+##### srv/SetTarget.srv
+Zawiera serwis używany przy zadawaniu celu węzłowi inv_gen_trajectory.
 
 
 #### Komunikacja
 
-![](http://i.imgur.com/xjBva6v.png)
+![](http://i.imgur.com/n4svtuj.gif)
 
-Graf ten nie pokazuje usług.
+Pierwsza część programu, z interpolacją ruchu dla złącz. Pozycja początkowa zadawana do jsp w pliku launch. Sterowanie odbywa się za pomocą gui jsp (polecany przycisk randomize dla zobaczenia liniowości/nieliniowości ruchu).
+
+
+![](http://i.imgur.com/hFQ31vK.png)
+
+Druga część z interpolacją ruchu punktu w przestrzeni. Sterowanie przy pomocy serwisu /set_end_target z węzłu inv_kinematics, inicjalizacja przy pierwszej poprawnej wiadomości wysłanej na niego.
