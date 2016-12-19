@@ -1,10 +1,49 @@
-To run current version simply roslaunch with:
+## anrobot_description
+
+Zmodyfikowano ponownie pakiet z poprzedniego laboratorium. Dodano kilka plików źródłowych, które razem zajmują się wyznaczaniem trajektorii liniowej lub trapezowej dla punktu w przestrzeni lub dla stanów złącz.
+
+#### Uruchomienie
+
 >roslaunch anrobot_description trajectorydisplay.launch
 
-to launch without gui use `gui:=false`  
-to switch from linear to nonlinear interpolation during launch use `use_lin:=false`  
-or during runtime change the parameter `/use_lin` with `rosparam set /use_lin ${value}`  
+Aby zmienić z interpolacji liniowej na nieliniową należy zmienić parametr `use_lin:=false`, albo
+w trakcie działania programu zmienić parametr /use_lin komendą 
+>rosparam set /use_lin ${value} 
 
-Target joint states can be set either with the JointStatePublisher's GUI or from command line with:
 
->rostopic pub /joint_states sensor_msgs/JointState '{header: auto, name: ["joint1", "joint2", "joint3"], position: [`a1`, `a2`, `d3`], velocity: [0.0, 0.0, 0.0], effort: [0.0, 0.0, 0.0]}' -1
+#### Pliki źródłowe
+##### src/inv_kinematics.cpp
+
+Węzeł ten hostuje dwa serwisy: 
+
+* /inv_kinematics - zajmuje się przetworzeniem zadanego punktu końcowego na stany jointów.
+* /set_end_target - przyjmuje zadane parametry dla interpolacji ruchu punktu (lub odwrotnej kinematyki dla lab5) i przesyła je do dalszych węzłów na temacie "/target_end"
+
+##### include/anrobot_description/trajectory.h i src/trajectory.cpp
+
+Zawiera odpowiednio deklarację i implementację dwóch klas:
+
+*Trajectory - zajmuje się obliczaniem kolejnych kroków w interpolacji trajektorii złącz. Nasłuchuje na topicu /joint_states
+*InvTrajectory - to samo, ale dla konkretnego punktu w przestrzeni - w tym dla końcowego efektora. 
+
+Obie z tych klas licza kolejne pozycje z częstotliwością 20Hz. Inicjalizacja parametrów dla klasy Trajektory następuje w pliku launch (jako parametry dla 
+
+##### src/inv_gen_trajectory.cpp
+
+Tworzy obiekt
+
+##### src/set_param.cpp
+
+Węzeł nasłuchujący na /joint_states, wywołujący wyżej wymienione usługi, po czym publikuje marker pokazujący pozycję końcową.
+
+##### launch/fwd_kinematicsdisplay.launch
+
+Uruchamia robotic_state_publisher, pobierając parametry z pliku static.urdf i pokazuje model tego manipulatora w `rviz` oraz uruchamia potrzebne usługi.
+
+
+
+#### Komunikacja
+
+![](http://i.imgur.com/xjBva6v.png)
+
+Graf ten nie pokazuje usług.
