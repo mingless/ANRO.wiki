@@ -23,8 +23,8 @@ Węzeł ten hostuje dwa serwisy:
 
 Zawiera odpowiednio deklarację i implementację dwóch klas:
 
-*Trajectory - zajmuje się obliczaniem kolejnych kroków w interpolacji trajektorii złącz. Nasłuchuje na topicu /joint_states
-*InvTrajectory - to samo, ale dla konkretnego punktu w przestrzeni - w tym dla końcowego efektora. 
+* Trajectory - zajmuje się obliczaniem kolejnych kroków w interpolacji trajektorii złącz. Nasłuchuje na topicu /joint_states
+* InvTrajectory - to samo, ale dla konkretnego punktu w przestrzeni - w tym dla końcowego efektora. 
 
 Obie z tych klas licza kolejne pozycje z częstotliwością 20Hz. Inicjalizacja parametrów dla klasy Trajektory następuje w pliku launch (jako parametry dla 
 
