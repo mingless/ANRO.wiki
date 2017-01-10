@@ -29,10 +29,7 @@ Zawiera odpowiednio deklarację i implementację dwóch klas:
 Obie z tych klas liczą kolejne pozycje z częstotliwością 20Hz. Publikują one obie końcowe stany złącz na temacie /trajectory_joint_states, a InvTrajectory dodatkowo publikuje pozycję punktu końcowego na temacie /end_trajectory.
 
 Inicjalizacja klasy InvTrajectory następuje poprzez wywołanie usługi:
->rosservice call /set_end_target "point:
->  x: 1.0
->  y: 2.0
->  z: -1.0" 
+>rosservice call /set_end_target "point: {x: 1.0, y: 2.0, z: -1.0}" 
 
 jeżeli podane zostanie niepoprawne położenie usługa zwróci informację o niepowodzeniu i będzie dalej oczekiwać na poprawne dane.
 
