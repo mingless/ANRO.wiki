@@ -6,7 +6,9 @@ Rozszerzony (i przemianowany) pakiet z poprzednich laboratoriów.
 
 W końcowych usprawieniach do programu dołączono jeden plik uruchomieniowy:
 
->roslaunch anrobot testtrajectorydisplay.launch <use_lin:=true/false> <filename:="path">
+>roslaunch anrobot testtrajectorydisplay.launch <use_lin:=true/false> <test:="test_type">
+
+test_type = {circle, limits, square, triangle}
 
 Uruchamia on program z poprzedniego laboratorium rozszerzone o automatyczne wysyłanie kolejnych punktów, które mają być osiągane przez nasz model. Parametr filename specyfikuje plik, z którego brane są owe współrzędne (ścieżka brana od "../anrobot"). 
 
